@@ -248,34 +248,17 @@ module "monitoring" {
 
 # Key Vault Access Policy for Frontend VMSS
 # Commenting out as they reference the commented-out managed identities
-# resource "azurerm_key_vault_access_policy" "frontend" {
-#   count        = var.deploy_compute ? 1 : 0
-#   key_vault_id = module.keyvault.key_vault_id
-#   tenant_id    = data.azurerm_client_config.current.tenant_id
-#   # Changed to use the frontend user-assigned identity directly
-#   object_id = azurerm_user_assigned_identity.frontend[0].principal_id
-#
-#   secret_permissions = [
-#     "Get",
-#     "List"
-#   ]
-#
-#   depends_on = [module.keyvault, module.frontend]
-# }
+resource "azurerm_key_vault_access_policy" "frontend" {
+  count        = var.deploy_compute ? 1 : 0
+  key_vault_id = module.keyvault.key_vault_id
+  tenant_id    = data.azurerm_client_config.current.tenant_id
+  # Changed to use the frontend user-assigned identity directly
+  object_id = azurerm_user_assigned_identity.frontend[0].principal_id
 
-# Key Vault Access Policy for Backend VMSS
-# Commenting out as they reference the commented-out managed identities
-# resource "azurerm_key_vault_access_policy" "backend" {
-#   count        = var.deploy_compute ? 1 : 0
-#   key_vault_id = module.keyvault.key_vault_id
-#   tenant_id    = data.azurerm_client_config.current.tenant_id
-#   # Changed to use the backend user-assigned identity directly
-#   object_id = azurerm_user_assigned_identity.backend[0].principal_id
-#
-#   secret_permissions = [
-#     "Get",
-#     "List"
-#   ]
-#
-#   depends_on = [module.keyvault, module.backend]
-# }
+  secret_permissions = [
+    "Get",
+    "List"
+  ]
+
+  depends_on = [module.keyvault, module.frontend]
+}
