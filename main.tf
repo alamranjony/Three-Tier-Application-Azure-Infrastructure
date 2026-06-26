@@ -228,23 +228,23 @@ resource "azurerm_key_vault_access_policy" "backend_policy" {
 }
 
 # Monitoring Module for VMSS
-# module "monitoring" {
-#   source = "./modules/monitoring"
+module "monitoring" {
+  source = "./modules/monitoring"
 
-#   resource_group_name         = azurerm_resource_group.main.name
-#   location                    = var.location
-#   resource_name_prefix        = local.resource_name_prefix
-#   frontend_vmss_id            = var.deploy_compute ? module.frontend[0].vmss_id : null
-#   backend_vmss_id             = var.deploy_compute ? module.backend[0].vmss_id : null
-#   create_frontend_diagnostics = var.deploy_compute
-#   create_backend_diagnostics  = var.deploy_compute
-#   log_analytics_sku           = var.log_analytics_sku
-#   log_retention_days          = var.log_retention_days
-#   alert_email                 = var.alert_email
-#   tags                        = local.common_tags
+  resource_group_name         = azurerm_resource_group.main.name
+  location                    = var.location
+  resource_name_prefix        = local.resource_name_prefix
+  frontend_vmss_id            = var.deploy_compute ? module.frontend[0].vmss_id : null
+  backend_vmss_id             = var.deploy_compute ? module.backend[0].vmss_id : null
+  create_frontend_diagnostics = var.deploy_compute
+  create_backend_diagnostics  = var.deploy_compute
+  log_analytics_sku           = var.log_analytics_sku
+  log_retention_days          = var.log_retention_days
+  alert_email                 = var.alert_email
+  tags                        = local.common_tags
 
-#   depends_on = [module.frontend, module.backend]
-# }
+  depends_on = [module.frontend, module.backend]
+}
 
 # Key Vault Access Policy for Frontend VMSS
 # Commenting out as they reference the commented-out managed identities
